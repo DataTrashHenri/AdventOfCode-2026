@@ -1,6 +1,8 @@
 package org.example.day2;
 
 
+import java.util.Arrays;
+
 public class Day2 {
 
     private static final int[] offsetToNext = {6, 1, 2, 3, 4, 5};
@@ -16,9 +18,7 @@ public class Day2 {
     public static int part1() {
         String input = "vvvvvv";
         int position = 0;
-        for (var character :input.toCharArray()) {
-            position += offsetToNext[Math.floorMod(lookup[character] - position,6)];
-        }
+        for (var character :input.toCharArray()) position += offsetToNext[Math.floorMod(lookup[character] - position,6)];
         return position;
     }
 
@@ -26,19 +26,19 @@ public class Day2 {
         String input = "roygbvroygbvroygbv";
         int position = 0;
         int input_index = 0;
-        char cur_char = 'r'; //start of search
+        char cur_char = 'r'; //Defined as start of run
         while (input_index < input.length()) {
-            if (cur_char != input.charAt(input_index)) input = swapToNextBest(input,input_index,cur_char);
+            if (cur_char != input.charAt(input_index)) input = swapToNextBest(input,input_index,input.charAt(input_index-1));
             position += offsetToNext[Math.floorMod(lookup[input.charAt(input_index)] - position,6)];
             cur_char = input.charAt(input_index++);
         }
         return position;
     }
 
-    private static String swapToNextBest(String input, int index, char cur_char) {
+    private static String swapToNextBest(String input, int index, char head) {
         // find same of its kind
         for (int i = index+1; i < input.length(); i++) {
-            if (input.charAt(i)== cur_char) {
+            if (input.charAt(i)== head) {
                 char temp = input.charAt(i);
                 input = setCharAt(input,i,input.charAt(index));
                 input = setCharAt(input,index,temp);
