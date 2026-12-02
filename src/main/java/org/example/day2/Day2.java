@@ -14,13 +14,10 @@ public class Day2 {
         lookup['v'] = 5;
     }
     public static int part1() {
-        String input = "royyy";
-
+        String input = "vvvvvv";
         int position = 0;
         for (var character :input.toCharArray()) {
-            int rel_pos = position%6;
-            int cmd_char = lookup[character];
-            position += offsetToNext[(cmd_char - rel_pos +6)%6];
+            position += offsetToNext[Math.floorMod(lookup[character] - position,6)];
         }
         return position;
     }
@@ -28,12 +25,12 @@ public class Day2 {
     public static int part2() {
         String input = "roygbvroygbvroygbv";
         int position = 0;
-        int index = 0;
+        int input_index = 0;
         char cur_char = 'r'; //start of search
-        while (index < input.length()) {
-            if (cur_char != input.charAt(index)) input = swapToNextBest(input,index,cur_char);
-            position += offsetToNext[(lookup[input.charAt(index)] - position%6 +6)%6];
-            cur_char = input.charAt(index++);
+        while (input_index < input.length()) {
+            if (cur_char != input.charAt(input_index)) input = swapToNextBest(input,input_index,cur_char);
+            position += offsetToNext[Math.floorMod(lookup[input.charAt(input_index)] - position,6)];
+            cur_char = input.charAt(input_index++);
         }
         return position;
     }
